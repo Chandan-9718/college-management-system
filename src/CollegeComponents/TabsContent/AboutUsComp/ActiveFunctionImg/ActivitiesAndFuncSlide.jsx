@@ -1,5 +1,5 @@
 import React from "react";
-import Slider from "react-slick"; // Slider component ko import kar rahe hain react-slick se
+import Slider from "react-slick";
 import {
   Box,
   Typography,
@@ -7,8 +7,8 @@ import {
   CardActionArea,
   CardContent,
   CardMedia,
-} from "@mui/material"; // Material UI components ko import kar rahe hain
-import Image1 from "./ActiveFunImg/Active1.png"; // Images ko import kar rahe hain
+} from "@mui/material"; 
+import Image1 from "./ActiveFunImg/Active1.png";
 import Image2 from "./ActiveFunImg/TeacherDay.webp";
 import Image3 from "./ActiveFunImg/Active3.png";
 import Image4 from "./ActiveFunImg/BollyBol.webp";
@@ -20,7 +20,6 @@ import Image9 from "./ActiveFunImg/Running.png";
 import Image10 from "./ActiveFunImg/TalentHut.png";
 
 const ActivitiesAndFuncSlider = () => {
-  // Slider ke liye card data array
   const cardData = [
     {
       title: "Mosaic Drama",
@@ -86,20 +85,19 @@ const ActivitiesAndFuncSlider = () => {
 
   // Slider settings
   const settings = {
-    dots: false, // Pagination dots nahi dikhai denge
-    infinite: true, // Slider infinite loop mein chalega
-    speed: 1500, // Transition ki speed
-    slidesToShow: 4, // Ek time par kitne slides dikhai denge
-    autoplay: true, // Slider autoplay mode mein chalega
-    autoplaySpeed: 0, // Continuous autoplay ke liye speed 0 set kiya gaya hai
-    arrows: false, // Arrow navigation disable ki gayi hai
-    pauseOnHover: false, // Hover karne par slider pause nahi hoga
-    cssEase: "linear", // Smooth scrolling ke liye linear easing
-  };
+    dots: false, 
+    infinite: true,
+    speed: 1500, 
+    slidesToShow: 4, 
+    autoplay: true,
+    autoplaySpeed: 0,
+    arrows: false, 
+    pauseOnHover: false,
+    cssEase: "linear", 
+   };
 
   return (
     <Box>
-      {/* Slider ke liye title */}
       <Typography
         variant="h5"
         sx={{
@@ -111,7 +109,6 @@ const ActivitiesAndFuncSlider = () => {
       >
         College's Activities
       </Typography>
-      {/* Description text */}
       <Typography sx={{ fontWeight: "bold", mb: 2 }}>
         Indo Global College (IGC) offers a wide range of activities that
         complement its academic programs. The college regularly organizes
@@ -119,7 +116,6 @@ const ActivitiesAndFuncSlider = () => {
         students to explore their talents and build team spirit.
       </Typography>
 
-      {/* Slider component */}
       <Slider {...settings}>
         {cardData.map((card, index) => (
           <Card
@@ -133,26 +129,24 @@ const ActivitiesAndFuncSlider = () => {
             }}
           >
             <CardActionArea>
-              {/* Card image */}
               <CardMedia
                 component="img"
                 height="170px"
                 image={card.image}
                 alt={card.title}
                 sx={{
-                  backgroundColor: "#fff", // Image ka background color white hai
-                  borderRadius: "5px", // Image ke corners ko rounded banaya gaya hai
+                  backgroundColor: "#fff", 
+                  borderRadius: "5px",
                   boxShadow:
-                    "0px 4px 8px rgba(255, 255, 255, 0.4), 0px 6px 20px rgba(255, 255, 255, 0.3)", // Image ke liye shadow effect
-                  objectFit: "fill", // Image area ko fill karega
-                  transition: "transform 0.1s", // Smooth scale transition
-                  "&:hover": { transform: "scale(1.04)" }, // Hover karne par image scale ho jayegi
+                    "0px 4px 8px rgba(255, 255, 255, 0.4), 0px 6px 20px rgba(255, 255, 255, 0.3)", 
+                  objectFit: "fill", 
+                  transition: "transform 0.1s", 
+                  "&:hover": { transform: "scale(1.04)" }, 
                 }}
               />
-              {/* Card content */}
               <CardContent sx={{ p: "0px", ml: "10px" }}>
                 <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-                  {card.title} {/* Card ka title */}
+                  {card.title} 
                 </Typography>
                 <Typography
                   color="text.secondary"
@@ -163,7 +157,7 @@ const ActivitiesAndFuncSlider = () => {
                     p: "0px",
                   }}
                 >
-                  {card.content} {/* Card ka content */}
+                  {card.content} 
                 </Typography>
               </CardContent>
             </CardActionArea>

@@ -1,7 +1,5 @@
-// React aur useState ko import kar rahe hain
 import React, { useState } from "react";
 
-// Material UI se kuch components import kar rahe hain
 import {
   Box,
   Paper,
@@ -13,25 +11,19 @@ import {
   Alert,
 } from "@mui/material";
 
-// Password show/hide icons ko import kar rahe hain
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 
-// loginState.js se initial state aur constants import kar rahe hain
 import { initialState } from "./LoginBoxComp/LoginBoxConst";
 
-// LoginBox component banaya gaya hai
 const LoginBox = ({ handleLoginClick, handleLoginSuccess, loggedUserInfo }) => {
-  // useState hook ke sath state manage kar rahe hain
   const [state, setState] = useState(initialState);
 
-  // Form submit hone par handleSubmit function call hoga
   const handleSubmit = (e) => {
-    e.preventDefault(); // Default form submit behavior ko rok rahe hain
+    e.preventDefault(); 
     const { userName, password } = state.loginInfo;
   
-    // Agar username aur password sahi hai toh success message dikhayenge
     if (userName === loggedUserInfo?.USERNAME && password === loggedUserInfo?.PASSWORD) {
-      handleLoginSuccess(); // Login successful hone par ye function call hoga
+      handleLoginSuccess();
       setState((prev) => ({
         ...prev,
         open: true,
@@ -40,7 +32,6 @@ const LoginBox = ({ handleLoginClick, handleLoginSuccess, loggedUserInfo }) => {
       }));
     } else {
       
-      // Agar username aur password galat hai toh error message dikhayenge
       setState((prev) => ({
         ...prev,
         open: true,
@@ -50,7 +41,6 @@ const LoginBox = ({ handleLoginClick, handleLoginSuccess, loggedUserInfo }) => {
     }
   };
 
-  // Input fields mein value change hone par handleInputChange function call hoga
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     setState((prev) => ({
@@ -59,17 +49,14 @@ const LoginBox = ({ handleLoginClick, handleLoginSuccess, loggedUserInfo }) => {
     }));
   };
 
-  // Password show/hide toggle karne ke liye function
   const togglePasswordVisibility = () => {
     setState((prev) => ({ ...prev, showPassword: !prev.showPassword }));
   };
 
-  // Snackbar close hone par handleClose function call hoga
   const handleClose = () => {
     setState((prev) => ({ ...prev, open: false }));
   };
 
-  // Component ka UI render ho raha hai yaha
   return (
     <Box component="form" onSubmit={handleSubmit}>
       <Paper

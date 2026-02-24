@@ -1,4 +1,4 @@
-import React from "react"; // React ko import kar rahe hain
+import React from "react"; 
 import {
   Box,
   Typography,
@@ -6,11 +6,11 @@ import {
   CardActionArea,
   CardContent,
   CardMedia,
-} from "@mui/material"; // Material UI ke components ko import kar rahe hain
-import Slider from "react-slick"; // Slider component ko import kar rahe hain react-slick se
-import "slick-carousel/slick/slick.css"; // Slick Carousel ki CSS import kar rahe hain
-import "slick-carousel/slick/slick-theme.css"; // Slick Carousel ke theme ki CSS import kar rahe hain
-import Image1 from "./CouresImg/Bba.jpg"; // Course images ko import kar rahe hain
+} from "@mui/material"; 
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick-theme.css"; 
+import Image1 from "./CouresImg/Bba.jpg"; 
 import Image2 from "./CouresImg/Bca.jpeg";
 import Image3 from "./CouresImg/Mba.jpg";
 import Image4 from "./CouresImg/Ot.jpg";
@@ -20,9 +20,7 @@ import Image7 from "./CouresImg/BtechCi.png";
 import Image8 from "./CouresImg/BtechM.jpg";
 import Image9 from "./CouresImg/Dip.jpg";
 import Image10 from "./CouresImg/Arch.webp";
-// CoursesDetailsSliderConst.js
 const CoursesDetailsSlider = () => {
-  // Slider ke liye card data array
   const cardData = [
     {
       title: "BBA",
@@ -86,21 +84,19 @@ const CoursesDetailsSlider = () => {
     },
   ];
 
-  // Slider settings configuration
   const settings = {
-    dots: true, // Slider ke niche navigation dots dikhai denge
-    infinite: true, // Slider infinite loop mode mein chalega
-    speed: 1000, // Transition ki speed ko 1000ms set kiya gaya hai
-    slidesToShow: 4, // Ek time par 4 slides dikhai denge
-    slidesToScroll: 1, // Ek time par 1 slide scroll hogi
-    autoplay: true, // Slider autoplay mode mein chalega
-    autoplaySpeed: 100, // Autoplay speed ko 100ms set kiya gaya hai
-    arrows: false, // Arrow navigation disable ki gayi hai
+    dots: true,
+    infinite: true,
+    speed: 1000, 
+    slidesToShow: 4, 
+    slidesToScroll: 1, 
+    autoplay: true,
+    autoplaySpeed: 100, 
+    arrows: false, 
   };
 
   return (
     <Box>
-      {/* Slider ke liye title */}
       <Typography
         variant="h5"
         sx={{
@@ -112,13 +108,11 @@ const CoursesDetailsSlider = () => {
       >
         Courses Details
       </Typography>
-      {/* Description text */}
       <Typography sx={{ fontWeight: "bold", mb: 2 }}>
         Indo Global College offers a comprehensive range of undergraduate and
         postgraduate courses designed to meet the needs of today’s industry.
       </Typography>
 
-      {/* Slider component */}
       <Slider {...settings}>
         {cardData.map((card, index) => (
           <Card
@@ -132,26 +126,24 @@ const CoursesDetailsSlider = () => {
             }}
           >
             <CardActionArea>
-              {/* Card image */}
               <CardMedia
                 component="img"
                 height="170px"
                 image={card.image}
                 alt={card.title}
                 sx={{
-                  backgroundColor: "#fff", // Image ka background color white hai
-                  borderRadius: "5px", // Image ke corners ko rounded banaya gaya hai
+                  backgroundColor: "#fff", 
+                  borderRadius: "5px", 
                   boxShadow:
-                    "0px 4px 8px rgba(255, 255, 255, 0.4), 0px 6px 20px rgba(255, 255, 255, 0.3)", // Image ke liye shadow effect
-                  objectFit: "fill", // Image ko container ke area ko fill karne ke liye set kiya gaya hai
-                  transition: "transform 0.1s", // Smooth scaling transition effect
-                  "&:hover": { transform: "scale(1.04)" }, // Hover karne par image scale ho jayegi
+                    "0px 4px 8px rgba(255, 255, 255, 0.4), 0px 6px 20px rgba(255, 255, 255, 0.3)",
+                  objectFit: "fill",
+                  transition: "transform 0.1s", 
+                  "&:hover": { transform: "scale(1.04)" }, 
                 }}
               />
-              {/* Card content */}
               <CardContent sx={{ p: "0px", ml: "10px" }}>
                 <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-                  {card.title} {/* Card ka title */}
+                  {card.title} 
                 </Typography>
                 <Typography
                   color="text.secondary"
@@ -162,7 +154,7 @@ const CoursesDetailsSlider = () => {
                     p: "0px",
                   }}
                 >
-                  {card.content} {/* Card ka content */}
+                  {card.content} 
                 </Typography>
               </CardContent>
             </CardActionArea>

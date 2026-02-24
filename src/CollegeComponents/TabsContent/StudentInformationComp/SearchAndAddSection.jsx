@@ -27,18 +27,18 @@ const SearchAndAddSection = ({
         onChange={handleSearchChange}
         placeholder="Search Student..."
         InputProps={{
-          sx: { maxHeight: "45px", width: "300px" }, // Styling for input area
+          sx: { maxHeight: "45px", width: "300px" }, 
         }}
         sx={{
           "& .MuiOutlinedInput-root": {
             "& fieldset": {
-              borderColor: "gray", // Default border color
+              borderColor: "gray",
             },
             "&:hover fieldset": {
-              borderColor: "gray", // Border color on hover
+              borderColor: "gray", 
             },
             "&.Mui-focused fieldset": {
-              borderColor: "gray", // Border color when focused
+              borderColor: "gray", 
             },
           },
         }}
@@ -49,15 +49,15 @@ const SearchAndAddSection = ({
           height: "45px",
           width: "110px",
           "& .MuiOutlinedInput-notchedOutline": {
-            borderColor: "gray", // normal बॉर्डर का रंग
+            borderColor: "gray", 
             borderWidth: "1px",
           },
           "&:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: "gray", // hover बॉर्डर का रंग
+            borderColor: "gray", 
             borderWidth: "1px",
           },
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-            borderColor: "gray", // focus बॉर्डर का रंग
+            borderColor: "gray", 
             borderWidth: "1px",
           },
         }}
@@ -78,7 +78,6 @@ const SearchAndAddSection = ({
           },
         }}
       >
-        {/* <AddCircleIcon /> */}
         <AddIcon sx={{ color: "white" }} />
       </IconButton>
     </Box>

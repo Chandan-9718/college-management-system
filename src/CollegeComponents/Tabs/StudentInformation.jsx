@@ -25,8 +25,8 @@ const StudentInformation = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchCriterion, setSearchCriterion] = useState("Name");
 
-  const [alertOpen, setAlertOpen] = useState(false); // Alert ke liye state
-  const [alertMessage, setAlertMessage] = useState(""); // Alert message ke liye state
+  const [alertOpen, setAlertOpen] = useState(false); 
+  const [alertMessage, setAlertMessage] = useState(""); 
 
   useEffect(() => {
     localStorage.setItem("students", JSON.stringify(students));
@@ -90,10 +90,10 @@ const StudentInformation = () => {
       );
       handleClose();
 
-      // Alert message sirf edit mode mein set kare
+     
       if (editMode) {
         setAlertMessage("Student Edited Successfully");
-        setAlertOpen(true); // Alert open karne ke liye
+        setAlertOpen(true); 
       }
     }
   };
@@ -108,7 +108,7 @@ const StudentInformation = () => {
       return updatedListWithNewIds;
     });
     setAlertMessage("Student Deleted Successfully!");
-    setAlertOpen(true); // Alert open karne ke liye
+    setAlertOpen(true); 
   };
 
   const handleAlertClose = (event, reason) => {
@@ -161,7 +161,7 @@ const StudentInformation = () => {
         open={alertOpen}
         autoHideDuration={3000}
         onClose={handleAlertClose}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }} // Move this prop to Snackbar
+        anchorOrigin={{ vertical: "top", horizontal: "right" }} 
       >
         <Alert
           onClose={handleAlertClose}
